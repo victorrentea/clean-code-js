@@ -1,6 +1,5 @@
-
-let strings = ["a", "b", "c"];
-for (let string of strings) {
+const strings = ["a", "b", "c"];
+for (const string of strings) {
 // for (let string in strings) { // difference ?
     console.log("Element: " + string);
 }

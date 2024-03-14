@@ -1,11 +1,11 @@
 function bossLevel(fluff, tasks, cr323) {
     let index = 0;
-    let j = tasks.length;
+    const j = tasks.length;
     console.log("Logic1");
-    let taskIds = [];
+    const taskIds = [];
     if (fluff) {
         console.log("Logic3");
-        for (let task of tasks) {
+        for (const task of tasks) {
             console.log("Starting " + task);
             task.started = true;
 

@@ -1,15 +1,25 @@
 function filterCarModels(criteria, models) {
     var results = [];
-    for (let model of models) {
-        if (intervalsIntersect(model.startProductionYear, model.endProductionYear, criteria.startYear, criteria.endYear)) {
+    for (const model of models) {
+        // if (intervalsIntersect(model.startProductionYear, model.endProductionYear, criteria.startYear, criteria.endYear)) {
+        if (model.yearInterval.intersects(criteria.yearInterval)) {
             results.push(model);
         }
     }
     // More filtering logic
     return results;
 }
-function intervalsIntersect(start1, end1, start2, end2) {
-    return start1 <= end2 && start2 <= end1;
+
+const i:Interval = response.data;
+
+
+class Interval {
+    constructor(public readonly  start:number,
+                public readonly  start:number) {
+    }
+    intersects(other:Interval):boolean { // OOP:
+        return this.start <= other.end && other.start <= this.end;
+    }
 }
 class CarSearchCriteria {
     constructor(startYear, endYear) {

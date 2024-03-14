@@ -92,7 +92,7 @@ function KataTrivia() {
     };
 
     function askQuestion() {
-        let questions = selectQuestionDeck();
+        const questions = selectQuestionDeck();
         console.log(questions.shift());
     }
 

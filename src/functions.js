@@ -25,7 +25,7 @@ addToDate(date, 1); // It's hard to tell from the function name what is added
 function calculateOrderPrice(orderString, priceList) {
     // split orderString by spaces using Regexp
     const orderData = orderString.split(/\s+/); // parsing
-    let productPrice = priceList[orderData[0].split(/-/)[1]]; // parsing + resolve price
+    const productPrice = priceList[orderData[0].split(/-/)[1]]; // parsing + resolve price
     return parseInt(orderData[1]) * productPrice; // biz logic
 }
 console.log(calculateOrderPrice("Chair-CHR 4", {"CHR": 5}));

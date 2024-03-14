@@ -3,8 +3,8 @@ export function statement(customer) {
     let totalAmount = 0;
     let frequentRenterPoints = 0;
     let result = `Rental Record for ${customer.name}\n`;
-    for (let r of customer.rentals) {
-        let movie = r.movie;
+    for (const r of customer.rentals) {
+        const movie = r.movie;
         var thisAmount = 0;
 
         // determine amount for each movie

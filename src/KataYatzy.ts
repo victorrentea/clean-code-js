@@ -18,11 +18,8 @@ Array.prototype.sum = function () {
     return this.reduce((acc, v) => acc + v, 0);
 }
 
-let strings: Array<String> = ["a","b"];
+const strings: Array<String> = ["a", "b"];
 for(let string of strings) {
-    console.log("Halo! " + string);
-}
-for(let string in strings) {
     console.log("Halo! " + string);
 }
 export default class KataYatzy {
@@ -68,7 +65,7 @@ export default class KataYatzy {
     }
 
     static onePair(...args: number[]): number {
-        let maxDie = this.countOccurrences(args)
+        const maxDie = this.countOccurrences(args)
             .filter(dc => dc.count >= 2)
             .map(dc => dc.die)
             .reverse()[0] || 0;
@@ -77,7 +74,7 @@ export default class KataYatzy {
     }
 
     static twoPairs(...args: number[]): number {
-        let diceWithPair = this.countOccurrences(args)
+        const diceWithPair = this.countOccurrences(args)
             .filter(dc => dc.count >= 2)
             .map(dc => dc.die);
         if (diceWithPair.length != 2) {
@@ -88,7 +85,7 @@ export default class KataYatzy {
     }
 
     static threeOfAKind(...args: number[]): number {
-        let d = this.countOccurrences(args)
+        const d = this.countOccurrences(args)
             .filter(dc => dc.count >= 3)
             .map(dc => dc.die)
             [0] || 0;
@@ -98,7 +95,7 @@ export default class KataYatzy {
     // TODO vrentea MON: fix it: inroduce a Hand class as param
 
     static fourOfAKind(...args: number[]): number {
-        let d = this.countOccurrences(args)
+        const d = this.countOccurrences(args)
             .filter(dc => dc.count >= 4)
             .map(dc => dc.die)
             [0] || 0;
@@ -107,7 +104,7 @@ export default class KataYatzy {
     // 2 3 4 5 6 big straight
 
     static smallStraight(...args: number[]): number {
-        let match = JSON.stringify(args.sort()) === JSON.stringify([1, 2, 3, 4, 5]);
+        const match = JSON.stringify(args.sort()) === JSON.stringify([1, 2, 3, 4, 5]);
         return match ? 15 : 0;
     }
     static largeStraight(...args: number[]): number {
